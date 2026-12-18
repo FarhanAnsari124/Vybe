@@ -1,7 +1,13 @@
 import express from "express";
 import dotenv from "dotenv";
 import { sql } from "./config/db.js";
-
+import adminRouter from "./route.js"
+import cloudinary from 'cloudinary'
+cloudinary.v2.config({
+    cloud_name:process.env.CLOUD_NAME as string,
+    api_key:process.env.CLOUD_API_KEY as string,
+    api_secret:process.env.CLOUD_API_SECRET as string
+})
 const app = express();
 async function initDB() {
 	try {
@@ -30,6 +36,8 @@ async function initDB() {
 		console.log("Error initDb", error);
 	}
 }
+
+app.use("/api/v1",adminRouter)
 
 const port = process.env.PORT || 7000;
 
