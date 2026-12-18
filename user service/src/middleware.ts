@@ -1,6 +1,5 @@
 import type { NextFunction, Request,Response } from 'express'
 import jwt, { type JwtPayload } from 'jsonwebtoken'
-import TryCatch from './TryCatch.js'
 import { User, type IUser } from './model.js';
 
 export interface AuthenticatedRequest extends Request{
