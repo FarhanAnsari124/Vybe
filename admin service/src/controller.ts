@@ -157,6 +157,13 @@ export const deleteSong = TryCatch(async (req: AuthenticatedRequest, res) => {
 		return;
 	}
 	const { id } = req.params;
+	const song = await sql`SELECT * FROM songs WHERE id = ${id}`;
+	if (song.length === 0) {
+		res.status(404).json({
+			message: "No song with this id",
+		});
+		return;
+	}
 	await sql`DELETE FROM songs WHERE id = ${id}`;
 	res.json({
 		message: "Song deleted successfully",
