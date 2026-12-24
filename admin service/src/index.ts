@@ -3,13 +3,33 @@ import dotenv from "dotenv";
 import { sql } from "./config/db.js";
 import adminRouter from "./route.js";
 import cloudinary from "cloudinary";
+import redis from "redis";
+import cors from "cors";
 dotenv.config()
+
+export const redisClient = redis.createClient({
+	password: process.env.REDIS_TOKEN as string,
+	socket: {
+		host: process.env.REDIS_URL,
+		port: process.env.REDIS_PORT as any,
+		tls:true
+	},
+});
+
+redisClient
+	.connect()
+	.then(() => {
+		console.log("Redis connected");
+	})
+	.catch((error) => console.log(error));
+
 cloudinary.v2.config({
 	cloud_name: process.env.CLOUD_NAME as string,
 	api_key: process.env.CLOUD_API_KEY as string,
 	api_secret: process.env.CLOUD_API_SECRET as string,
 });
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 async function initDB() {
